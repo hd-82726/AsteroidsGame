@@ -1,8 +1,10 @@
 Spaceship bob;
+Asteroid rock;
 Star[] stars = new Star[100];
 public void setup() 
 {
   size(500,500);
+  rock = new Asteroid();
   bob = new Spaceship();
 
   for (int i = 0; i < stars.length; i++)
@@ -22,6 +24,9 @@ public void draw()
 
   bob.move();
   bob.show();
+  
+  rock.move();
+  rock.show();
 }
 
 public void keyPressed() {
@@ -48,6 +53,8 @@ public void keyPressed() {
     bob.setPointDirection((int)(Math.random() * 360));
   }
   if (key == 's'){
-    bob.accelerate(0);
+    bob.setXspeed(0);
+    bob.setYspeed(0);
   }
 }
+
