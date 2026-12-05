@@ -1,5 +1,6 @@
 Spaceship bob;
 ArrayList<Asteroid> asteroids = new ArrayList<Asteroid>();
+ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 Star[] stars = new Star[100];
 
 public void setup() {
@@ -44,7 +45,32 @@ public void draw() {
       rock.show();
     }
   }
-} // <-- This closing brace was missing!
+  for (int i = bullets.size() - 1; i >= 0; i--) {
+
+    Bullet b = bullets.get(i);
+
+    b.move();
+    b.show();
+
+    for (int j = asteroids.size() - 1; j >= 0; j--) {
+
+      Asteroid rock = asteroids.get(j);
+
+      float distance = dist(
+        (float)b.myCenterX,
+        (float)b.myCenterY,
+        (float)rock.getMyCenterX(),
+        (float)rock.getMyCenterY()
+      );
+
+      if (distance < 20) {
+        asteroids.remove(j);
+        bullets.remove(i);
+        break;
+      }
+    }
+  }
+}
 
 public void keyPressed() {
   if (keyCode == LEFT) {
@@ -74,5 +100,9 @@ public void keyPressed() {
   if (key == 's') {
     bob.setXspeed(0);
     bob.setYspeed(0);
+  }
+
+  if (key == 'b') {
+    bullets.add(new Bullet(bob));
   }
 }
