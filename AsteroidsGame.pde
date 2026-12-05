@@ -1,4 +1,30 @@
+Spaceship bob;
+ArrayList<Asteroid> asteroids = new ArrayList<Asteroid>();
+ArrayList<Bullet> bullets = new ArrayList<Bullet>();
+Star[] stars = new Star[100];
 
+public void setup() {
+  size(500, 500);
+
+  for (int i = 0; i < 5; i++) {
+    asteroids.add(new Asteroid());
+  }
+
+  bob = new Spaceship();
+
+  for (int i = 0; i < stars.length; i++) {
+    stars[i] = new Star();
+  }
+}
+
+public void draw() {
+  background(0, 0, 0);
+
+  for (int i = 0; i < stars.length; i++) {
+    stars[i].show();
+  }
+
+  bob.move();
   bob.show();
 
   for (int i = asteroids.size() - 1; i >= 0; i--) {
