@@ -2,7 +2,7 @@ class Spaceship extends Floater {
   public Spaceship() {
     corners = 6;
     xCorners = new int[corners];
-    yCorners = new int[corners];
+    yCorners= new int[corners];
 
     xCorners[0] = 16;
     yCorners[0] = 0;
